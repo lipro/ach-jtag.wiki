@@ -42,8 +42,44 @@ An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] 
 ### Schematic
 *[FT2232H][ft2232h] Port A Schematic*
 
+[![FT2232H Port A Layout][ach_jtag_jtag_and_swd_layout_at_port_a_png_thumb]][ach_jtag_jtag_and_swd_layout_at_port_a_png]
+
 ### Pin Assignment
 *[FT2232H][ft2232h] Port A Pin Assignment*
+
+| Pin | Name | Function | Description | Direction | Initial State | Controlled by |
+|:---:|:--- |:--- |:--- |:--- |:---:|:--- |
+| 16 | *ADBUS0* | **TCK** | **TAP Clock** | Output | 0 | **HW:** MPSSE |
+||| **SWDCLK** | **SWD Clock** ||| **SW:** *OpenOCD<sup>1</sup>* |
+| 17 | *ADBUS1* | **TDI** | **TAP Data In<sup>2</sup>** | Output | 0 | **HW:** MPSSE |
+||| **SWDO** | **SWD Data Out** ||| **SW:** *OpenOCD<sup>1</sup>* |
+| 18 | *ADBUS2* | **TDO** | **TAP Data Out<sup>2</sup>** | Input || **HW:** MPSSE |
+||| **SWDI** | **SWD Data In** ||| **SW:** *OpenOCD<sup>1</sup>* |
+| 19 | *ADBUS3* | **TMS** | **TAP Mode Select** | Output | 0 | **HW:** MPSSE |
+||| **SWDWE** | **SWD Write Enable** ||| **SW:** *OpenOCD<sup>1</sup>* |
+| 21 | *ADBUS4* | **TRST** | **TAP Reset** | Output | 0 | **SW:** OpenOCD |
+||| *-* | *not used* ||||
+| 22 | *ADBUS5* | **SRST** | **System Reset** | Output | 0 | **SW:** OpenOCD |
+| 23 | *ADBUS6* | **DBGEN#** | **Debug Mode Enable** | Output | 1 | **SW:** OpenOCD |
+| 24 | *ADBUS7* | **DBGMOD** | **Debug Mode Select** | Output | Z | **SW:** OpenOCD |
+| 26 | *ACBUS0* | **VSENSE** | **Voltage Detection** | Input || **SW:** *OpenOCD<sup>1</sup>* |
+| 27 | *ACBUS1* | **TRSTSENSE** | **TRST Detection** | Input || **SW:** *OpenOCD<sup>1</sup>* |
+| 28 | *ACBUS2* | **SRSTSENSE** | **SRST Detection** | Input || **SW:** *OpenOCD<sup>1</sup>* |
+| 29 | *ACBUS3* | **JQ-/RXLED** | **JTAG Queue LED<sup>3</sup>** | Output | 1 | **SW:** OpenOCD |
+|||| **JTAG RxData LED<sup>3</sup>** ||||
+||| *-* | *not used* ||||
+| 30 | *ACBUS4* | **JS-/TXLED** | **JTAG Session LED<sup>3</sup>** | Output | 1 | **SW:** OpenOCD |
+|||| **JTAG TxData LED<sup>3</sup>** ||||
+||| *-* | *not used* ||||
+| 32 | *ACBUS5* | *GPIOH5* |||||
+| 33 | *ACBUS6* | *GPIOH6* | *free for further usage* ||||
+| 34 | *ACBUS7* | *GPIOH7* |||||
+
+> <sup>1</sup> Not yet implemented!
+
+> <sup>2</sup> On TAP side!
+
+> <sup>3</sup> Depends on the OpenOCD driver backend!
 
 ## UART
 *UART Layout at Port B*
@@ -124,6 +160,8 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 [ach_jtag]: https://github.com/lipro/ach-jtag "The Advanced Communication H-Type JTAG adapter (ACH-JTAG)"
 [ach_jtag_architecture_verview_png_thumb]: wiki/images/thumbs/overview_%28dp_chart%29.png "ACH-JTAG : Architecture Overview"
 [ach_jtag_architecture_verview_png]: images/overview_%28dp_chart%29.png "ACH-JTAG : Architecture Overview"
+[ach_jtag_jtag_and_swd_layout_at_port_a_png_thumb]: wiki/images/thumbs/jtag_and_swd_layout_at_port_a.png "ACH-JTAG : JTAG and SWD Layout at Port A"
+[ach_jtag_jtag_and_swd_layout_at_port_a_png]: images/jtag_and_swd_layout_at_port_a.png "ACH-JTAG : JTAG and SWD Layout at Port A"
 [d2xx_drv]: http://www.ftdichip.com/Drivers/D2XX.htm "D2XX Direct Drivers"
 [eagle]: http://www.cadsoft.de/eagle-pcb-design-software/ "CadSoft EAGLE PCB Design Software"
 [eeprom]: http://en.wikipedia.org/wiki/EEPROM "Electrically Erasable Programmable Read-Only Memory (EEPROM)"
