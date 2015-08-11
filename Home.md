@@ -8,17 +8,40 @@ The ACH-JTAG hardware is an extended version of the Luminary ICDI interface from
 
 ## Hardware
 
-The documentation and construction data are stored in the Git repository [ach-jtag][ach_jtag]. This Wiki page is the only documentation that exists so far. In the section *[Architecture Overview](#architecture-overview)* you will find all the principles and ideas for the upcoming design. The plan is to provide a complete set of construction and manufacturing data. The design tool will be either [KiCAD][kicad] and/or [Eagle][eagle].
+The documentation and construction data are stored in the Git repository [ach-jtag][ach_jtag] underneath the Github project [Li-Pro.Net][lipro]. This Wiki page is the only documentation that exists so far. In the section *[Architecture Overview](#architecture-overview)* you will find all the principles and ideas for the upcoming design. The plan is to provide a complete set of construction and manufacturing data. The design tool will be either [KiCAD][kicad] and/or [Eagle][eagle].
 
 ## Software
 
-**Note:** t.b.d.
+The ACH-JTAG hardware will be supported by [OpenOCD][openocd] and maybe anytime in the future by other open source JTAG utilities. The [OpenOCD][openocd] implementation is currently an ongoing process. The plan is a full support by the mainline [OpenOCD][openocd] source code in near future.
 
 ### OpenOCD
 *OpenOCD and the ACH-JTAG hardware*
 
+[OpenOCD][openocd] can be used for basic hardware access and manipulation, for example dump memory, erase and write on-chip Flash memory or release a hardware reset. Beyond this, it can be used for full source level software debugging together with the GNU Debugger (gdb). In this case [OpenOCD][openocd] plays the role of a remote monitor daemon and converts debug sessions into raw hardware debug sessions.
+
+This section describes the ongoing implementation of ACH-JTAG into the mainline [OpenOCD][openocd] source code.
+
 #### Adaption
 *OpenOCD adaption for ACH-JTAG*
+
+Up to now the mainline [OpenOCD][openocd] has no support for the upcoming new ACH-JTAG interface. All the ongoing developments for ACH-JTAG are hosted underneath the Github project [Li-Pro.Net][lipro]:
+
+* OpenOCD: <https://github.com/lipro/openocd>
+
+There are several branches to insert ACH-JTAG support into [OpenOCD][openocd]:
+
+| Branch | Description | URL |
+|:--- |:--- |:--- |
+| `devel/fixes` | common fixes | <https://github.com/lipro/openocd/tree/devel/fixes> |
+| `devel/ftdi` | FTDI backend **ftdi** extensions | <https://github.com/lipro/openocd/tree/devel/ftdi> |
+| `devel/ft2232` | FTDI backend **ft2232** extensions | <https://github.com/lipro/openocd/tree/devel/ft2232> |
+| `devel/luminary_icdi` | ICDI interface extensions | <https://github.com/lipro/openocd/tree/devel/luminary_icdi> |
+| `devel/achjtag` | ACH-JTAG interface setup | <https://github.com/lipro/openocd/tree/devel/achjtag> |
+| `devel/alere` | Alere board configurations | <https://github.com/lipro/openocd/tree/devel/alere> |
+||||
+| **for-deb-0.7.0** | Merge for packaging v0.7.0 | <https://github.com/lipro/openocd/tree/for-deb-0.7.0> |
+| **for-deb-0.6.1** | Merge for packaging v0.6.1 | <https://github.com/lipro/openocd/tree/for-deb-0.6.1> |
+| **for-deb-0.6.0** | Merge for packaging v0.6.0 | <https://github.com/lipro/openocd/tree/for-deb-0.6.0> |
 
 # Architecture Overview
 
@@ -220,6 +243,7 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 [ft2232h]: http://www.ftdichip.com/Products/ICs/FT2232H.html "FT2232H - Hi-Speed Dual USB UART/FIFO IC"
 [jtag]: http://en.wikipedia.org/wiki/JTAG "Joint Test Action Group (JTAG)"
 [kicad]: http://www.kicad-pcb.org/ "KiCad EDA Software Suite"
+[lipro]: https://github.com/lipro "Li-Pro.Net"
 [lm3s811]: http://www.ti.com/lit/ug/spmu030b/spmu030b.pdf "Stellaris® LM3S811 Evaluation Board : User’s Manual"
 [lm3s9b92]: http://www.ti.com/lit/ug/spmu035c/spmu035c.pdf "Stellaris® LM3S9B92 Evaluation Kit : User’s Manual"
 [openocd]: http://openocd.sourceforge.net/ "Open On-Chip Debugger (OpenOCD)"
