@@ -104,6 +104,18 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 ### Run FT_PROG
 *Setup ACH-JTAG EEPROM*
 
+1. Connect the ACH-JTAG to your Windows 7 PC.
+2. Click in the `FT_PROG.exe` icon to run the application.
+3. Press the `F5` button on your keyboard and check you can see your [FT2232H][ft2232h] device in the device tree.
+   [![FT_Prog device tree ACH-JTAG][ft_prog_device_tree_achjtag_png_thumb]][ft_prog_device_tree_achjtag_png]
+4. Select the [FT2232H][ft2232h] device and apply template from file:
+   [![FT_Prog apply template ACH-JTAG][ft_prog_apply_template_achjtag_png_thumb]][ft_prog_apply_template_achjtag_png]
+5. Go to the template path where you have save the [XML][xml] file `achjtag.xml` and open this [FT_PROG][ft_prog] template file. Click `OK` when the template was successfully applied.
+   [![FT_Prog template applied ACH-JTAG][ft_prog_template_applied_achjtag_png_thumb]][ft_prog_template_applied_achjtag_png]
+6. Select the [FT2232H][ft2232h] device and program the device [EEPROM][eeprom]:
+   [![FT_Prog program device ACH-JTAG][ft_prog_program_device_achjtag_png_thumb]][ft_prog_program_device_achjtag_png]
+7. Disconnect the ACH-JTAG from your Windows 7 PC.
+
 ## Linux
 *Step by Step on Linux*
 
@@ -118,6 +130,14 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 [ftdi]: http://www.ftdichip.com/ "Future Technology Devices International Ltd."
 [ftdi_support]: http://www.ftdichip.com/Support/Utilities.htm "FTDI Utilities"
 [ft_prog]: http://www.ftdichip.com/Support/Utilities.htm#FT_Prog "FT_PROG - EEPROM Programming Utility"
+[ft_prog_device_tree_achjtag_png_thumb]: wiki/images/thumbs/FT_Prog-device_tree-ACHJTAG.png "FT_PROG : Device Tree"
+[ft_prog_device_tree_achjtag_png]: images/FT_Prog-device_tree-ACHJTAG.png "FT_PROG : Device Tree"
+[ft_prog_apply_template_achjtag_png_thumb]: wiki/images/thumbs/FT_Prog-apply_template-ACHJTAG.png "FT_PROG : Apply Template"
+[ft_prog_apply_template_achjtag_png]: images/FT_Prog-apply_template-ACHJTAG.png "FT_PROG : Apply Template"
+[ft_prog_template_applied_achjtag_png_thumb]: wiki/images/thumbs/FT_Prog-template_applied-ACHJTAG.png "FT_PROG : Template Applied"
+[ft_prog_template_applied_achjtag_png]: images/FT_Prog-template_applied-ACHJTAG.png "FT_PROG : Template Applied"
+[ft_prog_program_device_achjtag_png_thumb]: wiki/images/thumbs/FT_Prog-program_device-ACHJTAG.png "FT_PROG : Program Device"
+[ft_prog_program_device_achjtag_png]: images/FT_Prog-program_device-ACHJTAG.png "FT_PROG : Program Device"
 [ft2232h]: http://www.ftdichip.com/Products/ICs/FT2232H.html "FT2232H - Hi-Speed Dual USB UART/FIFO IC"
 [jtag]: http://en.wikipedia.org/wiki/JTAG "Joint Test Action Group (JTAG)"
 [lm3s811]: http://www.ti.com/lit/ug/spmu030b/spmu030b.pdf "Stellaris® LM3S811 Evaluation Board : User’s Manual"
