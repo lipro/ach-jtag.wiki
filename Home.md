@@ -82,7 +82,17 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 
 #### FT_PROG
 
-**Note:** t.b.d.
+1. Follow the instructions on the [FTDI][ftdi] website for installing the latest version of the *[D2XX drivers][d2xx_drv]* (required to run the application).
+    * <http://www.ftdichip.com/Support/Documents/InstallGuides.htm>
+2. Download the latest version of [FT_PROG][ft_prog] from the Utility section of the [FTDI Support][ftdi_support] website. At the time of writing this description *v2.8.2.0* was the latest version.
+    * ZIP: <http://www.ftdichip.com/Support/Utilities/FT_Prog_v2.8.2.0.zip>
+    * AN: <http://www.ftdichip.com/Support/Documents/AppNotes/AN_124_User_Guide_For_FT_PROG.pdf>
+3. Unzip all files from the .zip folder that you have downloaded to the required location of your choice.
+4. Start the extracted Windows installation programm and follow the wizard.
+5. **Note:** [FT_PROG][ft_prog] requires the *Microsoft .NET Framework 4.0* installed on your system to run. This can be obtained from the Microsoft website:
+    * <http://www.microsoft.com/download/en/details.aspx?id=17851&WT.mc_id=MSCOM_EN_US_DLC_DETAILS_121LSUS007996>
+6. Download and follow the wizard for installing *.NET 4.0* if you do not have this already installed on your system.
+7. To run the application double click on the `FT_PROG.exe` icon (default installation path is `C:\Program Files (x86)\FTDI\FT_Prog`).
 
 #### XML Template
 *ACH-JTAG Template*
@@ -97,9 +107,13 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 
 [ach_jtag_architecture_verview_png_thumb]: wiki/images/thumbs/overview_%28dp_chart%29.png "ACH-JTAG : Architecture Overview"
 [ach_jtag_architecture_verview_png]: images/overview_%28dp_chart%29.png "ACH-JTAG : Architecture Overview"
+[d2xx_drv]: http://www.ftdichip.com/Drivers/D2XX.htm "D2XX Direct Drivers"
 [eeprom]: http://en.wikipedia.org/wiki/EEPROM "Electrically Erasable Programmable Read-Only Memory (EEPROM)"
 [flossjtag]: https://github.com/esden/floss-jtag "Free Libre Open-Source/-Hardware JTAG/UART Adapter based on FT2232H chip."
 [flyswatter]: http://www.tincantools.com/assets/FLYSWATTER_REV-B.pdf "FLYSWATTER - USB JTAG & RS232"
+[ftdi]: http://www.ftdichip.com/ "Future Technology Devices International Ltd."
+[ftdi_support]: http://www.ftdichip.com/Support/Utilities.htm "FTDI Utilities"
+[ft_prog]: http://www.ftdichip.com/Support/Utilities.htm#FT_Prog "FT_PROG - EEPROM Programming Utility"
 [ft2232h]: http://www.ftdichip.com/Products/ICs/FT2232H.html "FT2232H - Hi-Speed Dual USB UART/FIFO IC"
 [jtag]: http://en.wikipedia.org/wiki/JTAG "Joint Test Action Group (JTAG)"
 [lm3s811]: http://www.ti.com/lit/ug/spmu030b/spmu030b.pdf "Stellaris® LM3S811 Evaluation Board : User’s Manual"
