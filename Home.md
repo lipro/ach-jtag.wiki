@@ -82,15 +82,52 @@ An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] 
 > <sup>3</sup> Depends on the OpenOCD driver backend!
 
 ## UART
-*UART Layout at Port B*
+*[UART][uart] Layout at Port B*
 
 **TODO:** Write more about the NULL-MODEM control logic and switched driver gates.
 
 ### Schematic
 *[FT2232H][ft2232h] Port B Schematic*
 
+[![FT2232H Port B Layout][ach_jtag_uart_layout_at_port_b_png_thumb]][ach_jtag_uart_layout_at_port_b_png]
+
 ### Pin Assignment
 *[FT2232H][ft2232h] Port B Pin Assignment*
+
+| Pin | Name | Function | Description | Direction | Initial State | Controlled by |
+|:---:|:--- |:--- |:--- |:--- |:---:|:--- |
+| 38 | *BDBUS0* | **TXD** | **Console [UART][uart] TxD<sup>3</sup>** | Output | X | **HW:** [RS-232][rs232] |
+| 39 | *BDBUS1* | **RXD** | **Console [UART][uart] RxD<sup>3</sup>** | Input || **HW:** [RS-232][rs232] |
+||| **SWO** | **SWD Trace Out<sup>2</sup>** ||| **SW:** *OpenOCD<sup>1</sup>* |
+| 40 | *BDBUS2* | **RTS#** | **Console [UART][uart] RTS<sup>3</sup>** | Output | X | **HW:** [RS-232][rs232] |
+| 41 | *BDBUS3* | **CTS#** | **Console [UART][uart] CTS<sup>3</sup>** | Input || **HW:** [RS-232][rs232] |
+| 43 | *BDBUS4* | **DTR#** | **Console [UART][uart] DTR<sup>3</sup>** | Output | 0 | **HW:** [RS-232][rs232] |
+||| **SWOEN** | **SWD Trace Out Enable** ||| **SW:** *OpenOCD<sup>1</sup>* |
+| 44 | *BDBUS5* | **DSR#** | **Console [UART][uart] DSR<sup>3</sup>** | Input || **HW:** [RS-232][rs232] |
+| 45 | *BDBUS6* | *DCD#* |||||
+| 46 | *BDBUS7* | *RI#* | *free for further usage* ||||
+| 48 | *BCBUS0* | *TXDEN* |||||
+| 52 | *BCBUS1* ||||||
+| 53 | *BCBUS2* ||||||
+| 54 | *BCBUS3* | **RXLED** | **Console [UART][uart] RxD LED** | Output | X | **HW:** [RS-232][rs232] |
+| 55 | *BCBUS4* | **TXLED** | **Console [UART][uart] TxD LED** | Output | X | **HW:** [RS-232][rs232] |
+| 57 | *BCBUS5* ||||||
+| 58 | *BCBUS6* || *free for further usage* ||||
+| 59 | *BCBUS7* | PWRSAVE |||||
+
+> <sup>1</sup> Not yet implemented!
+
+> <sup>2</sup> On TAP side!
+
+> <sup>3</sup> Cross wired with corresponding [RS-232][rs232] signal on target console [UART][uart] side (Null-modem):
+
+> > *corresponding [RS-232][rs232] signals are:*
+
+> > TxD &rarr; RxD and RxD &larr; TxD
+
+> > RTS# &rarr; CTS# and CTS# &larr; RTS#
+
+> > DTR# &rarr; DSR# and DSR# &larr; DTR#
 
 # EEPROM Setup
 *[FT2232H][ft2232h] EEPROM Setup*
@@ -162,6 +199,8 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 [ach_jtag_architecture_verview_png]: images/overview_%28dp_chart%29.png "ACH-JTAG : Architecture Overview"
 [ach_jtag_jtag_and_swd_layout_at_port_a_png_thumb]: wiki/images/thumbs/jtag_and_swd_layout_at_port_a.png "ACH-JTAG : JTAG and SWD Layout at Port A"
 [ach_jtag_jtag_and_swd_layout_at_port_a_png]: images/jtag_and_swd_layout_at_port_a.png "ACH-JTAG : JTAG and SWD Layout at Port A"
+[ach_jtag_uart_layout_at_port_b_png_thumb]: wiki/images/thumbs/uart_layout_%28null_modem%29_at_port_b.png "ACH-JTAG : UART Layout at Port B"
+[ach_jtag_uart_layout_at_port_b_png]: images/uart_layout_%28null_modem%29_at_port_b.png "ACH-JTAG : UART Layout at Port B"
 [d2xx_drv]: http://www.ftdichip.com/Drivers/D2XX.htm "D2XX Direct Drivers"
 [eagle]: http://www.cadsoft.de/eagle-pcb-design-software/ "CadSoft EAGLE PCB Design Software"
 [eeprom]: http://en.wikipedia.org/wiki/EEPROM "Electrically Erasable Programmable Read-Only Memory (EEPROM)"
