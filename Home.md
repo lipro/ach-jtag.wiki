@@ -8,7 +8,7 @@ The ACH-JTAG hardware is an extended version of the Luminary ICDI interface from
 
 ## Hardware
 
-**Note:** t.b.d.
+The documentation and construction data are stored in the Git repository [ach-jtag][ach_jtag]. This Wiki page is the only documentation that exists so far. In the section *[Architecture Overview](#architecture-overview)* you will find all the principles and ideas for the upcoming design. The plan is to provide a complete set of construction and manufacturing data. The design tool will be either [KiCAD][kicad] and/or [Eagle][eagle].
 
 ## Software
 
@@ -121,9 +121,11 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 
 **Note:** t.b.d.
 
+[ach_jtag]: https://github.com/lipro/ach-jtag "The Advanced Communication H-Type JTAG adapter (ACH-JTAG)"
 [ach_jtag_architecture_verview_png_thumb]: wiki/images/thumbs/overview_%28dp_chart%29.png "ACH-JTAG : Architecture Overview"
 [ach_jtag_architecture_verview_png]: images/overview_%28dp_chart%29.png "ACH-JTAG : Architecture Overview"
 [d2xx_drv]: http://www.ftdichip.com/Drivers/D2XX.htm "D2XX Direct Drivers"
+[eagle]: http://www.cadsoft.de/eagle-pcb-design-software/ "CadSoft EAGLE PCB Design Software"
 [eeprom]: http://en.wikipedia.org/wiki/EEPROM "Electrically Erasable Programmable Read-Only Memory (EEPROM)"
 [flossjtag]: https://github.com/esden/floss-jtag "Free Libre Open-Source/-Hardware JTAG/UART Adapter based on FT2232H chip."
 [flyswatter]: http://www.tincantools.com/assets/FLYSWATTER_REV-B.pdf "FLYSWATTER - USB JTAG & RS232"
@@ -140,6 +142,7 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 [ft_prog_program_device_achjtag_png]: images/FT_Prog-program_device-ACHJTAG.png "FT_PROG : Program Device"
 [ft2232h]: http://www.ftdichip.com/Products/ICs/FT2232H.html "FT2232H - Hi-Speed Dual USB UART/FIFO IC"
 [jtag]: http://en.wikipedia.org/wiki/JTAG "Joint Test Action Group (JTAG)"
+[kicad]: http://www.kicad-pcb.org/ "KiCad EDA Software Suite"
 [lm3s811]: http://www.ti.com/lit/ug/spmu030b/spmu030b.pdf "Stellaris® LM3S811 Evaluation Board : User’s Manual"
 [lm3s9b92]: http://www.ti.com/lit/ug/spmu035c/spmu035c.pdf "Stellaris® LM3S9B92 Evaluation Kit : User’s Manual"
 [openocd]: http://openocd.sourceforge.net/ "Open On-Chip Debugger (OpenOCD)"
