@@ -97,6 +97,10 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 #### XML Template
 *ACH-JTAG Template*
 
+1. Download latest [FT_PROG][ft_prog] template for the ACH-JTAG from this website:
+    * <https://github.com/lipro/ach-jtag/raw/master/ft_prog/achjtag.xml>
+2. Copy the [XML][xml] file to the required location of your choice. I prefere the [FT_PROG][ft_prog] default template path (default is `C:\Program Files (x86)\FTDI\FT_Prog\Templates`).
+
 ### Run FT_PROG
 *Setup ACH-JTAG EEPROM*
 
