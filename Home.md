@@ -1,30 +1,55 @@
 # ACH-JTAG
 
-The Advanced Communication H-Type [JTAG][jtag] (ACH-JTAG) hardware is an [USB][usb] to [JTAG][jtag] adapter with additional support for a [UART][uart] interface. Typically, it is used for target programming and debugging by [OpenOCD][openocd], and [console][system_console] access by any terminal emulator.
+The Advanced Communication H-Type [JTAG][jtag] (ACH-JTAG) hardware is an
+[USB][usb] to [JTAG][jtag] adapter with additional support for a [UART][uart]
+interface. Typically, it is used for target programming and debugging by
+[OpenOCD][openocd], and [console][system_console] access by any terminal
+emulator.
 
-The ACH-JTAG hardware is an extended version of the Luminary ICDI interface from the [LM3S811][lm3s811] and [LM3S9B92][lm3s9b92] Evaluation Kit by [Texas Instruments][ti] with some adaptions that were inspired by the [Flyswatter][flyswatter] and the [FLOSS-JTAG v1.0][flossjtag] layout.
+The ACH-JTAG hardware is an extended version of the Luminary ICDI interface
+from the [LM3S811][lm3s811] and [LM3S9B92][lm3s9b92] Evaluation Kit by
+[Texas Instruments][ti] with some adaptions that were inspired by the
+[Flyswatter][flyswatter] and the [FLOSS-JTAG v1.0][flossjtag] layout.
 
 # Resources
 
 ## Hardware
 
-The documentation and construction data are stored in the Git repository [ach-jtag][ach_jtag] underneath the Github project [Li-Pro.Net][lipro]. This Wiki page is the only documentation that exists so far. In the section *[Architecture Overview](#architecture-overview)* you will find all the principles and ideas for the upcoming design. The plan is to provide a complete set of construction and manufacturing data. The design tool will be either [KiCAD][kicad] and/or [Eagle][eagle].
+The documentation and construction data are stored in the Git repository
+[ach-jtag][ach_jtag] underneath the Github project [Li-Pro.Net][lipro]. This
+Wiki page is the only documentation that exists so far. In the section
+*[Architecture Overview](#architecture-overview)* you will find all the
+principles and ideas for the upcoming design. The plan is to provide a
+complete set of construction and manufacturing data. The design tool will be
+either [KiCAD][kicad] and/or [Eagle][eagle].
 
 ## Software
 
-The ACH-JTAG hardware will be supported by [OpenOCD][openocd] and maybe anytime in the future by other open source [JTAG][jtag] utilities. The [OpenOCD][openocd] implementation is currently an ongoing process. The plan is a full support by the mainline [OpenOCD][openocd] source code in near future.
+The ACH-JTAG hardware will be supported by [OpenOCD][openocd] and maybe
+anytime in the future by other open source [JTAG][jtag] utilities. The
+[OpenOCD][openocd] implementation is currently an ongoing process. The
+plan is a full support by the mainline [OpenOCD][openocd] source code in
+near future.
 
 ### OpenOCD
 *[OpenOCD][openocd] and the ACH-JTAG hardware*
 
-[OpenOCD][openocd] can be used for basic hardware access and manipulation, for example dump memory, erase and write on-chip Flash memory or release a hardware reset. Beyond this, it can be used for full source level software debugging together with the GNU Debugger (gdb). In this case [OpenOCD][openocd] plays the role of a remote monitor daemon and converts debug sessions into raw hardware debug sessions.
+[OpenOCD][openocd] can be used for basic hardware access and manipulation, for
+example dump memory, erase and write on-chip Flash memory or release a hardware
+reset. Beyond this, it can be used for full source level software debugging
+together with the GNU Debugger (gdb). In this case [OpenOCD][openocd] plays the
+role of a remote monitor daemon and converts debug sessions into raw hardware
+debug sessions.
 
-This section describes the ongoing implementation of ACH-JTAG into the mainline [OpenOCD][openocd] source code.
+This section describes the ongoing implementation of ACH-JTAG into the mainline
+[OpenOCD][openocd] source code.
 
 #### Adaption
 *[OpenOCD][openocd] adaption for ACH-JTAG*
 
-Up to now the mainline [OpenOCD][openocd] has no support for the upcoming new ACH-JTAG interface. All the ongoing developments for ACH-JTAG are hosted underneath the Github project [Li-Pro.Net][lipro]:
+Up to now the mainline [OpenOCD][openocd] has no support for the upcoming new
+ACH-JTAG interface. All the ongoing developments for ACH-JTAG are hosted
+underneath the Github project [Li-Pro.Net][lipro]:
 
 * [OpenOCD][openocd]: <https://github.com/lipro/openocd>
 
@@ -45,7 +70,11 @@ There are several branches to insert ACH-JTAG support into [OpenOCD][openocd]:
 
 # Architecture Overview
 
-An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] and serial console ports. This is a multi-purpose [USB][usb] serial controller which may be programmed for particular application. The ACH-JTAG hardware assigns a debug function ([JTAG][jtag] or [SWD][swd]) to port A and serial communication ([RS-232][rs232]) to port B.
+An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag]
+and serial console ports. This is a multi-purpose [USB][usb] serial controller
+which may be programmed for particular application. The ACH-JTAG hardware
+assigns a debug function ([JTAG][jtag] or [SWD][swd]) to port A and serial
+communication ([RS-232][rs232]) to port B.
 
 [![Architecture Overview][ach_jtag_architecture_verview_png_thumb]][ach_jtag_architecture_verview_png]
 
@@ -142,7 +171,8 @@ An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] 
 
 > <sup>2</sup> On TAP side!
 
-> <sup>3</sup> Cross wired with corresponding [RS-232][rs232] signal on target console [UART][uart] side (Null-modem):
+> <sup>3</sup> Cross wired with corresponding [RS-232][rs232] signal on target
+               console [UART][uart] side (Null-modem):
 
 > > *corresponding [RS-232][rs232] signals are:*
 
@@ -155,7 +185,10 @@ An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] 
 # EEPROM Setup
 *[FT2232H][ft2232h] [EEPROM][eeprom] Setup*
 
-[OpenOCD][openocd] will expact some basic USB setup informations in the [USB Standard Device Descriptor table][usb_devdes] to use the [JTAG][jtag] layout as defined in the table above ([FT2232H Port A Pin Assignment](#jtag-and-swd)) -- that are:
+[OpenOCD][openocd] will expact some basic USB setup informations in the
+[USB Standard Device Descriptor table][usb_devdes] to use the [JTAG][jtag]
+layout as defined in the table above
+([FT2232H Port A Pin Assignment](#jtag-and-swd)) -- that are:
 
 | Offset | Field | Size | Value | Content | Description | Notes |
 |:--- |:--- |:--- |:--- |:--- |:--- |:--- |
@@ -169,7 +202,12 @@ An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] 
 | 16 | `iSerialNumber` | 1 | Index | *point to S/N* | Index of Serial Number | [String Descriptor](http://www.beyondlogic.org/usbnutshell/usb5.shtml#StringDescriptors) |
 ||||| S/N: | **AJ000000** | random generated,<br />beginning with **AJ** |
 
-The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. This [EEPROM][eeprom] will be used to hold controllers default operation setup and customize the USB description strings and identifier for [OpenOCD][openocd]. First before using the ACH-JTAG __you have to setup__ the [EEPROM][eeprom] content with initial data as describe below. In normal case this will be done already by the board manufacturing process.
+The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom].
+This [EEPROM][eeprom] will be used to hold controllers default operation
+setup and customize the USB description strings and identifier for
+[OpenOCD][openocd]. First before using the ACH-JTAG __you have to setup__ the
+[EEPROM][eeprom] content with initial data as describe below. In normal case
+this will be done already by the board manufacturing process.
 
 ## Windows 7
 *Step by Step on Windows 7*
@@ -178,35 +216,50 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 
 #### FT_PROG
 
-1. Follow the instructions on the [FTDI][ftdi] website for installing the latest version of the *[D2XX drivers][d2xx_drv]* (required to run the application).
+1. Follow the instructions on the [FTDI][ftdi] website for installing the
+   latest version of the *[D2XX drivers][d2xx_drv]* (required to run the
+   application).
     * <http://www.ftdichip.com/Support/Documents/InstallGuides.htm>
-2. Download the latest version of [FT_PROG][ft_prog] from the Utility section of the [FTDI Support][ftdi_support] website. At the time of writing this description *v2.8.2.0* was the latest version.
+2. Download the latest version of [FT_PROG][ft_prog] from the Utility section
+   of the [FTDI Support][ftdi_support] website. At the time of writing this
+   description *v2.8.2.0* was the latest version.
     * ZIP: <http://www.ftdichip.com/Support/Utilities/FT_Prog_v2.8.2.0.zip>
     * AN: <http://www.ftdichip.com/Support/Documents/AppNotes/AN_124_User_Guide_For_FT_PROG.pdf>
-3. Unzip all files from the .zip folder that you have downloaded to the required location of your choice.
+3. Unzip all files from the .zip folder that you have downloaded to the
+   required location of your choice.
 4. Start the extracted Windows installation programm and follow the wizard.
-5. **Note:** [FT_PROG][ft_prog] requires the *Microsoft .NET Framework 4.0* installed on your system to run. This can be obtained from the Microsoft website:
+5. **Note:** [FT_PROG][ft_prog] requires the *Microsoft .NET Framework 4.0*
+   installed on your system to run. This can be obtained from the Microsoft
+   website:
     * <http://www.microsoft.com/download/en/details.aspx?id=17851&WT.mc_id=MSCOM_EN_US_DLC_DETAILS_121LSUS007996>
-6. Download and follow the wizard for installing *.NET 4.0* if you do not have this already installed on your system.
-7. To run the application double click on the `FT_PROG.exe` icon (default installation path is `C:\Program Files (x86)\FTDI\FT_Prog`).
+6. Download and follow the wizard for installing *.NET 4.0* if you do not have
+   this already installed on your system.
+7. To run the application double click on the `FT_PROG.exe` icon (default
+   installation path is `C:\Program Files (x86)\FTDI\FT_Prog`).
 
 #### XML Template
 *ACH-JTAG Template*
 
-1. Download latest [FT_PROG][ft_prog] template for the ACH-JTAG from this website:
+1. Download latest [FT_PROG][ft_prog] template for the ACH-JTAG from this
+   website:
     * <https://github.com/lipro/ach-jtag/raw/master/ft_prog/achjtag.xml>
-2. Copy the [XML][xml] file to the required location of your choice. I prefere the [FT_PROG][ft_prog] default template path (default is `C:\Program Files (x86)\FTDI\FT_Prog\Templates`).
+2. Copy the [XML][xml] file to the required location of your choice. I prefere
+   the [FT_PROG][ft_prog] default template path (default is
+   `C:\Program Files (x86)\FTDI\FT_Prog\Templates`).
 
 ### Run FT_PROG
 *Setup ACH-JTAG [EEPROM][eeprom]*
 
 1. Connect the ACH-JTAG to your Windows 7 PC.
 2. Click in the `FT_PROG.exe` icon to run the application.
-3. Press the `F5` button on your keyboard and check you can see your [FT2232H][ft2232h] device in the device tree.
+3. Press the `F5` button on your keyboard and check you can see your
+   [FT2232H][ft2232h] device in the device tree.
    [![FT_Prog device tree ACH-JTAG][ft_prog_device_tree_achjtag_png_thumb]][ft_prog_device_tree_achjtag_png]
 4. Select the [FT2232H][ft2232h] device and apply template from file:
    [![FT_Prog apply template ACH-JTAG][ft_prog_apply_template_achjtag_png_thumb]][ft_prog_apply_template_achjtag_png]
-5. Go to the template path where you have save the [XML][xml] file `achjtag.xml` and open this [FT_PROG][ft_prog] template file. Click `OK` when the template was successfully applied.
+5. Go to the template path where you have save the [XML][xml] file
+   `achjtag.xml` and open this [FT_PROG][ft_prog] template file. Click `OK`
+   when the template was successfully applied.
    [![FT_Prog template applied ACH-JTAG][ft_prog_template_applied_achjtag_png_thumb]][ft_prog_template_applied_achjtag_png]
 6. Select the [FT2232H][ft2232h] device and program the device [EEPROM][eeprom]:
    [![FT_Prog program device ACH-JTAG][ft_prog_program_device_achjtag_png_thumb]][ft_prog_program_device_achjtag_png]
