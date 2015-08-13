@@ -12,21 +12,21 @@ The documentation and construction data are stored in the Git repository [ach-jt
 
 ## Software
 
-The ACH-JTAG hardware will be supported by [OpenOCD][openocd] and maybe anytime in the future by other open source JTAG utilities. The [OpenOCD][openocd] implementation is currently an ongoing process. The plan is a full support by the mainline [OpenOCD][openocd] source code in near future.
+The ACH-JTAG hardware will be supported by [OpenOCD][openocd] and maybe anytime in the future by other open source [JTAG][jtag] utilities. The [OpenOCD][openocd] implementation is currently an ongoing process. The plan is a full support by the mainline [OpenOCD][openocd] source code in near future.
 
 ### OpenOCD
-*OpenOCD and the ACH-JTAG hardware*
+*[OpenOCD][openocd] and the ACH-JTAG hardware*
 
 [OpenOCD][openocd] can be used for basic hardware access and manipulation, for example dump memory, erase and write on-chip Flash memory or release a hardware reset. Beyond this, it can be used for full source level software debugging together with the GNU Debugger (gdb). In this case [OpenOCD][openocd] plays the role of a remote monitor daemon and converts debug sessions into raw hardware debug sessions.
 
 This section describes the ongoing implementation of ACH-JTAG into the mainline [OpenOCD][openocd] source code.
 
 #### Adaption
-*OpenOCD adaption for ACH-JTAG*
+*[OpenOCD][openocd] adaption for ACH-JTAG*
 
 Up to now the mainline [OpenOCD][openocd] has no support for the upcoming new ACH-JTAG interface. All the ongoing developments for ACH-JTAG are hosted underneath the Github project [Li-Pro.Net][lipro]:
 
-* OpenOCD: <https://github.com/lipro/openocd>
+* [OpenOCD][openocd]: <https://github.com/lipro/openocd>
 
 There are several branches to insert ACH-JTAG support into [OpenOCD][openocd]:
 
@@ -58,7 +58,7 @@ An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] 
 # Signal Processing Diagrams
 
 ## JTAG and SWD
-*JTAG and SWD Layout at Port A*
+*[JTAG][jtag] and [SWD][swd] Layout at Port A*
 
 **TODO:** Write more about the DEBUG control logic and switched driver gates.
 
@@ -73,26 +73,26 @@ An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] 
 | Pin | Name | Function | Description | Direction | Initial State | Controlled by |
 |:---:|:--- |:--- |:--- |:--- |:---:|:--- |
 | 16 | *ADBUS0* | **TCK** | **TAP Clock** | Output | 0 | **HW:** MPSSE |
-||| **SWDCLK** | **SWD Clock** ||| **SW:** *OpenOCD<sup>1</sup>* |
+||| **SWDCLK** | **[SWD][swd] Clock** ||| **SW:** *[OpenOCD][openocd]<sup>1</sup>* |
 | 17 | *ADBUS1* | **TDI** | **TAP Data In<sup>2</sup>** | Output | 0 | **HW:** MPSSE |
-||| **SWDO** | **SWD Data Out** ||| **SW:** *OpenOCD<sup>1</sup>* |
+||| **SWDO** | **[SWD][swd] Data Out** ||| **SW:** *[OpenOCD][openocd]<sup>1</sup>* |
 | 18 | *ADBUS2* | **TDO** | **TAP Data Out<sup>2</sup>** | Input || **HW:** MPSSE |
-||| **SWDI** | **SWD Data In** ||| **SW:** *OpenOCD<sup>1</sup>* |
+||| **SWDI** | **[SWD][swd] Data In** ||| **SW:** *[OpenOCD][openocd]<sup>1</sup>* |
 | 19 | *ADBUS3* | **TMS** | **TAP Mode Select** | Output | 0 | **HW:** MPSSE |
-||| **SWDWE** | **SWD Write Enable** ||| **SW:** *OpenOCD<sup>1</sup>* |
-| 21 | *ADBUS4* | **TRST** | **TAP Reset** | Output | 0 | **SW:** OpenOCD |
+||| **SWDWE** | **[SWD][swd] Write Enable** ||| **SW:** *[OpenOCD][openocd]<sup>1</sup>* |
+| 21 | *ADBUS4* | **TRST** | **TAP Reset** | Output | 0 | **SW:** [OpenOCD][openocd] |
 ||| *-* | *not used* ||||
-| 22 | *ADBUS5* | **SRST** | **System Reset** | Output | 0 | **SW:** OpenOCD |
-| 23 | *ADBUS6* | **DBGEN#** | **Debug Mode Enable** | Output | 1 | **SW:** OpenOCD |
-| 24 | *ADBUS7* | **DBGMOD** | **Debug Mode Select** | Output | Z | **SW:** OpenOCD |
-| 26 | *ACBUS0* | **VSENSE** | **Voltage Detection** | Input || **SW:** *OpenOCD<sup>1</sup>* |
-| 27 | *ACBUS1* | **TRSTSENSE** | **TRST Detection** | Input || **SW:** *OpenOCD<sup>1</sup>* |
-| 28 | *ACBUS2* | **SRSTSENSE** | **SRST Detection** | Input || **SW:** *OpenOCD<sup>1</sup>* |
-| 29 | *ACBUS3* | **JQ-/RXLED** | **JTAG Queue LED<sup>3</sup>** | Output | 1 | **SW:** OpenOCD |
-|||| **JTAG RxData LED<sup>3</sup>** ||||
+| 22 | *ADBUS5* | **SRST** | **System Reset** | Output | 0 | **SW:** [OpenOCD][openocd] |
+| 23 | *ADBUS6* | **DBGEN#** | **Debug Mode Enable** | Output | 1 | **SW:** [OpenOCD][openocd] |
+| 24 | *ADBUS7* | **DBGMOD** | **Debug Mode Select** | Output | Z | **SW:** [OpenOCD][openocd] |
+| 26 | *ACBUS0* | **VSENSE** | **Voltage Detection** | Input || **SW:** *[OpenOCD][openocd]<sup>1</sup>* |
+| 27 | *ACBUS1* | **TRSTSENSE** | **TRST Detection** | Input || **SW:** *[OpenOCD][openocd]<sup>1</sup>* |
+| 28 | *ACBUS2* | **SRSTSENSE** | **SRST Detection** | Input || **SW:** *[OpenOCD][openocd]<sup>1</sup>* |
+| 29 | *ACBUS3* | **JQ-/RXLED** | **[JTAG][jtag] Queue LED<sup>3</sup>** | Output | 1 | **SW:** [OpenOCD][openocd] |
+|||| **[JTAG][jtag] RxData LED<sup>3</sup>** ||||
 ||| *-* | *not used* ||||
-| 30 | *ACBUS4* | **JS-/TXLED** | **JTAG Session LED<sup>3</sup>** | Output | 1 | **SW:** OpenOCD |
-|||| **JTAG TxData LED<sup>3</sup>** ||||
+| 30 | *ACBUS4* | **JS-/TXLED** | **[JTAG][jtag] Session LED<sup>3</sup>** | Output | 1 | **SW:** [OpenOCD][openocd] |
+|||| **[JTAG][jtag] TxData LED<sup>3</sup>** ||||
 ||| *-* | *not used* ||||
 | 32 | *ACBUS5* | *GPIOH5* |||||
 | 33 | *ACBUS6* | *GPIOH6* | *free for further usage* ||||
@@ -102,7 +102,7 @@ An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] 
 
 > <sup>2</sup> On TAP side!
 
-> <sup>3</sup> Depends on the OpenOCD driver backend!
+> <sup>3</sup> Depends on the [OpenOCD][openocd] driver backend!
 
 ## UART
 *[UART][uart] Layout at Port B*
@@ -121,11 +121,11 @@ An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] 
 |:---:|:--- |:--- |:--- |:--- |:---:|:--- |
 | 38 | *BDBUS0* | **TXD** | **Console [UART][uart] TxD<sup>3</sup>** | Output | X | **HW:** [RS-232][rs232] |
 | 39 | *BDBUS1* | **RXD** | **Console [UART][uart] RxD<sup>3</sup>** | Input || **HW:** [RS-232][rs232] |
-||| **SWO** | **SWD Trace Out<sup>2</sup>** ||| **SW:** *OpenOCD<sup>1</sup>* |
+||| **SWO** | **[SWD][swd] Trace Out<sup>2</sup>** ||| **SW:** *[OpenOCD][openocd]<sup>1</sup>* |
 | 40 | *BDBUS2* | **RTS#** | **Console [UART][uart] RTS<sup>3</sup>** | Output | X | **HW:** [RS-232][rs232] |
 | 41 | *BDBUS3* | **CTS#** | **Console [UART][uart] CTS<sup>3</sup>** | Input || **HW:** [RS-232][rs232] |
 | 43 | *BDBUS4* | **DTR#** | **Console [UART][uart] DTR<sup>3</sup>** | Output | 0 | **HW:** [RS-232][rs232] |
-||| **SWOEN** | **SWD Trace Out Enable** ||| **SW:** *OpenOCD<sup>1</sup>* |
+||| **SWOEN** | **[SWD][swd] Trace Out Enable** ||| **SW:** *[OpenOCD][openocd]<sup>1</sup>* |
 | 44 | *BDBUS5* | **DSR#** | **Console [UART][uart] DSR<sup>3</sup>** | Input || **HW:** [RS-232][rs232] |
 | 45 | *BDBUS6* | *DCD#* |||||
 | 46 | *BDBUS7* | *RI#* | *free for further usage* ||||
@@ -153,7 +153,7 @@ An [FT2232H][ft2232h] [USB][usb] controller is included to provide [JTAG][jtag] 
 > > DTR# &rarr; DSR# and DSR# &larr; DTR#
 
 # EEPROM Setup
-*[FT2232H][ft2232h] EEPROM Setup*
+*[FT2232H][ft2232h] [EEPROM][eeprom] Setup*
 
 [OpenOCD][openocd] will expact some basic USB setup informations in the [USB Standard Device Descriptor table][usb_devdes] to use the [JTAG][jtag] layout as defined in the table above ([FT2232H Port A Pin Assignment](#jtag-and-swd)) -- that are:
 
@@ -198,7 +198,7 @@ The [FT2232H][ft2232h] controller is connected to an on-board [EEPROM][eeprom]. 
 2. Copy the [XML][xml] file to the required location of your choice. I prefere the [FT_PROG][ft_prog] default template path (default is `C:\Program Files (x86)\FTDI\FT_Prog\Templates`).
 
 ### Run FT_PROG
-*Setup ACH-JTAG EEPROM*
+*Setup ACH-JTAG [EEPROM][eeprom]*
 
 1. Connect the ACH-JTAG to your Windows 7 PC.
 2. Click in the `FT_PROG.exe` icon to run the application.
