@@ -268,7 +268,141 @@ this will be done already by the board manufacturing process.
 ## Linux
 *Step by Step on Linux*
 
-**Note:** t.b.d.
+All steps were tested under Ubuntu 14.04 LTS.
+
+### Install
+
+Prepare your Linux desktop because you will need to build the
+[libFTDI][libftdi] tools from source.
+
+1. Update Ubuntu repositories
+
+   ```console
+   sudo apt-get update
+   ```
+2. Install the build tools
+
+   ```console
+   sudo apt-get install build-essential
+   sudo apt-get install git-core
+   sudo apt-get install cmake
+   sudo apt-get install doxygen           # for building documentations
+   ```
+3. Install dependencies
+
+   ```console
+   sudo apt-get install libusb-1.0-0-dev  # if the system comes with older version
+                                          # like 1.0.8 or earlier, it is recommended
+                                          # you build libusbx-1.0.14 or later
+   sudo apt-get install libconfuse-dev    # for ftdi-eeprom
+   sudo apt-get install swig python-dev   # for python bindings
+   sudo apt-get install libboost-all-dev  # for C++ binding and unit test
+   ```
+
+#### libFTDI
+
+1. Clone the git repository and change to latest development branch
+
+   ```console
+   git clone https://github.com/lipro/libftdi.git
+   cd libftdi
+   git checkout devel/ftdi_eeprom
+   ```
+2. Build the git source and install temporary
+
+   ```console
+   mkdir build
+   cd build
+   cmake  -DCMAKE_INSTALL_PREFIX="/var/tmp/libftdi12" ../
+   make
+   make install
+   ```
+3. Fix udev rules for generic user access permissions
+
+   ```console
+   sudo cp ../packages/99-libftdi.rules /etc/udev/rules.d/99-libftdi.rules
+   sudo reload udev
+   ```
+
+#### Configuration for ftdi_eeprom
+*ACH-JTAG Configuration*
+
+1. Download latest [libFTDI][libftdi] configuration for the ACH-JTAG from this
+   website:
+    * <https://github.com/lipro/ach-jtag/raw/master/ftdi_eeprom/achjtag.cfg>
+2. Copy the configuration file to a location of your choice. I prefere the
+   temporary location of [libFTDI][libftdi] `/var/tmp/libftdi12`).
+
+For example:
+```console
+wget -O /var/tmp/libftdi12/achjtag.cfg \
+     https://github.com/lipro/ach-jtag/raw/master/ftdi_eeprom/achjtag.cfg
+```
+
+### Run ftdi_eeprom
+*Setup ACH-JTAG [EEPROM][eeprom]*
+
+On any console put in:
+
+```console
+LD_LIBRARY_PATH=/var/tmp/libftdi12/lib \
+    /var/tmp/libftdi12/bin/ftdi_eeprom --flash-eeprom \
+    /var/tmp/libftdi12/achjtag.cfg
+```
+```
+FTDI eeprom generator v0.17
+(c) Intra2net AG and the libftdi developers <opensource@intra2net.com>
+FTDI read eeprom: 0
+EEPROM size: 128
+Used eeprom space: 120 bytes
+FTDI write eeprom: 0
+FTDI close: 0
+```
+
+#### Check EEPROM content
+
+Run all this commands in the build directory from above (`libftdi/build`).
+All this commands will never installed by `make install`.
+
+```console
+./examples/find_all_pp -v 0x0403 -p 0x6010
+```
+```
+Found devices ( VID: 0x403, PID: 0x6010 )
+------------------------------------------------
+FTDI (0x165a540): Alere Technologies GmbH, ACH-JTAG, AJ000000 (Open OK)
+```
+
+```console
+./examples/eeprom -v 0x0403 -p 0x6010 -P ACH-JTAG
+```
+```
+Chip type 4 ftdi_eeprom_size: 128
+0x000: 01 08 03 04 10 60 00 07  80 32 08 00 00 00 9a 30 .....`.. .2.....0
+0x010: ca 12 dc 12 00 00 00 00  46 00 30 03 41 00 6c 00 ........ F.0.A.l.
+0x020: 65 00 72 00 65 00 20 00  54 00 65 00 63 00 68 00 e.r.e. . T.e.c.h.
+0x030: 6e 00 6f 00 6c 00 6f 00  67 00 69 00 65 00 73 00 n.o.l.o. g.i.e.s.
+0x040: 20 00 47 00 6d 00 62 00  48 00 12 03 41 00 43 00  .G.m.b. H...A.C.
+0x050: 48 00 2d 00 4a 00 54 00  41 00 47 00 12 03 41 00 H.-.J.T. A.G...A.
+0x060: 4a 00 30 00 30 00 30 00  30 00 30 00 30 00 02 03 J.0.0.0. 0.0.0...
+0x070: 00 00 00 00 00 00 00 00  00 00 00 00 00 00 3d e9 ........ ......=.
+VID:     0x0403
+PID:     0x6010
+Release: 0x0700
+Bus Powered: 100 mA
+Manufacturer: Alere Technologies GmbH
+Product:      ACH-JTAG
+Serial:       AJ000000
+Checksum      : e93d
+Attached EEPROM: 93x46
+PNP: 1
+Channel A has Mode FIFO
+Channel B has Mode UART VCP
+AL has 4 mA drive
+AH has 4 mA drive
+BL has 4 mA drive
+BH has 4 mA drive
+```
 
 [ach_jtag]: https://github.com/lipro/ach-jtag "The Advanced Communication H-Type JTAG adapter (ACH-JTAG)"
 [ach_jtag_architecture_verview_png_thumb]: https://github.com/lipro/ach-jtag/raw/master/doc/images/thumbs/overview_%28dp_chart%29.png "ACH-JTAG : Architecture Overview"
@@ -296,6 +430,7 @@ this will be done already by the board manufacturing process.
 [ft2232h]: http://www.ftdichip.com/Products/ICs/FT2232H.html "FT2232H - Hi-Speed Dual USB UART/FIFO IC"
 [jtag]: http://en.wikipedia.org/wiki/JTAG "Joint Test Action Group (JTAG)"
 [kicad]: http://www.kicad-pcb.org/ "KiCad EDA Software Suite"
+[libftdi]: http://www.intra2net.com/en/developer/libftdi "libFTDI - FTDI USB driver with bitbang mode"
 [lipro]: https://github.com/lipro "Li-Pro.Net"
 [lm3s811]: http://www.ti.com/lit/ug/spmu030b/spmu030b.pdf "Stellaris® LM3S811 Evaluation Board : User’s Manual"
 [lm3s9b92]: http://www.ti.com/lit/ug/spmu035c/spmu035c.pdf "Stellaris® LM3S9B92 Evaluation Kit : User’s Manual"
